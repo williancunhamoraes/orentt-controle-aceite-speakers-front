@@ -34,7 +34,7 @@ jobs:
       # Fallback das rotas do Angular no GitHub Pages
       - run: cp dist/orentt-controle-aceite-speakers-front/browser/index.html dist/orentt-controle-aceite-speakers-front/browser/404.html
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
           path: dist/orentt-controle-aceite-speakers-front/browser
