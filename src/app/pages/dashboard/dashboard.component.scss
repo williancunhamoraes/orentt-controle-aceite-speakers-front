@@ -1,0 +1,153 @@
+.dashboard {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+
+  .page-title {
+    margin-bottom: 4px;
+  }
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  font-weight: 600;
+  color: var(--orentt-blue);
+}
+
+.readonly-tag {
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: var(--orentt-blue-light);
+  color: var(--orentt-blue);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+  border-radius: var(--orentt-radius);
+  background: #fff;
+  border-top: 4px solid var(--orentt-blue);
+  box-shadow: 0 2px 10px rgba(255, 90, 54, 0.08);
+
+  &.confirmed {
+    border-top-color: var(--orentt-primary);
+  }
+
+  &.pending {
+    border-top-color: var(--orentt-peach);
+  }
+}
+
+.stat-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--orentt-primary);
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--orentt-muted);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.search {
+  flex: 1;
+  max-width: 360px;
+  padding: 9px 12px;
+  border: 1px solid var(--orentt-border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+
+  &:focus {
+    border-color: var(--orentt-primary);
+  }
+}
+
+.btn {
+  text-decoration: none;
+}
+
+.sortable {
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    color: var(--orentt-primary);
+  }
+}
+
+.sort {
+  margin-left: 4px;
+  font-size: 10px;
+}
+
+.name-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--orentt-primary);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.phone {
+  white-space: nowrap;
+
+  span {
+    margin-right: 8px;
+  }
+}
+
+.travel {
+  margin-left: 8px;
+  color: var(--orentt-blue);
+}
+
+tr.selected {
+  background: var(--orentt-peach-light) !important;
+}
+
+.empty {
+  text-align: center;
+  color: var(--orentt-muted);
+  padding: 32px;
+}

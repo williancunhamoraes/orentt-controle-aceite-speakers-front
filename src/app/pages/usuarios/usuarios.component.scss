@@ -1,0 +1,68 @@
+.card {
+  max-width: 1100px;
+}
+
+.section {
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--orentt-primary);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.list {
+  margin-top: 24px;
+}
+
+.right {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.role {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+
+  &.super_admin {
+    background: var(--orentt-primary);
+    color: #fff;
+  }
+
+  &.admin {
+    background: var(--orentt-peach-light);
+    color: var(--orentt-primary-dark);
+  }
+
+  &.viewer {
+    background: var(--orentt-blue-light);
+    color: var(--orentt-blue);
+  }
+}
+
+.link {
+  margin-left: 14px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--orentt-blue);
+  cursor: pointer;
+
+  &.danger {
+    color: var(--orentt-primary-dark);
+  }
+}
+
+.muted {
+  font-size: 12px;
+  color: var(--orentt-muted);
+}

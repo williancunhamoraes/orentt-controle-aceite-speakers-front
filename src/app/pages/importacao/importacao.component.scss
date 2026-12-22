@@ -1,0 +1,53 @@
+.card {
+  max-width: 1100px;
+}
+
+.help {
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+
+.upload-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.upload {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  border: 2px dashed var(--orentt-peach);
+  border-radius: var(--orentt-radius);
+  background: var(--orentt-bg-soft);
+  font-weight: 600;
+  color: var(--orentt-primary);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--orentt-peach-light);
+  }
+
+  input {
+    display: none;
+  }
+}
+
+.upload-icon {
+  font-size: 24px;
+}
+
+.table-wrap {
+  max-height: 420px;
+  overflow: auto;
+  margin-bottom: 20px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}

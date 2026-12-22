@@ -1,0 +1,10 @@
+<app-header />
+<div class="layout">
+  @if (auth.logado()) {
+    <app-sidebar />
+  }
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>
+<app-confirm-dialog />

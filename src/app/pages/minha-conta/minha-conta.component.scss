@@ -1,0 +1,35 @@
+.card {
+  max-width: 900px;
+  margin-bottom: 24px;
+}
+
+.section {
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--orentt-primary);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 10px 16px;
+  margin: 0;
+}
+
+dt {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--orentt-muted);
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}

@@ -1,0 +1,41 @@
+@if (confirmacao.atual(); as c) {
+  <div class="backdrop" (click)="confirmacao.responder(false)">
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-titulo"
+         [class.perigo]="c.perigo" (click)="$event.stopPropagation()">
+      <div class="head">
+        <span class="icone" aria-hidden="true">
+          @if (c.perigo) {
+            <svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01" /></svg>
+          } @else {
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
+          }
+        </span>
+        <h2 id="confirm-titulo">{{ c.titulo }}</h2>
+      </div>
+
+      @if (c.mensagem) {
+        <p class="mensagem">{{ c.mensagem }}</p>
+      }
+      @if (c.itens?.length) {
+        <ul class="itens">
+          @for (item of c.itens; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      }
+      @if (c.aviso) {
+        <p class="aviso">{{ c.aviso }}</p>
+      }
+
+      <div class="acoes">
+        <button #botaoCancelar type="button" class="btn btn-outline" (click)="confirmacao.responder(false)">
+          {{ c.cancelarTexto ?? 'Cancelar' }}
+        </button>
+        <button #botaoConfirmar type="button" class="btn" [class.btn-primary]="!c.perigo" [class.btn-perigo]="c.perigo"
+                (click)="confirmacao.responder(true)">
+          {{ c.confirmarTexto ?? 'Confirmar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,34 @@
+.login-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 48px;
+}
+
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  border-top: 4px solid var(--orentt-primary);
+
+  h2 {
+    margin: 0;
+    color: var(--orentt-primary);
+  }
+}
+
+.sub {
+  margin: -8px 0 0;
+  color: var(--orentt-muted);
+}
+
+.alert {
+  margin: 0;
+}
+
+.submit {
+  justify-content: center;
+  padding: 12px;
+  font-size: 14px;
+}

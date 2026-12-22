@@ -1,0 +1,43 @@
+<h1 class="page-title">Minha conta</h1>
+
+@if (auth.usuario(); as u) {
+  <div class="card info">
+    <dl>
+      <dt>Nome</dt>
+      <dd>{{ u.nome }}</dd>
+      <dt>E-mail (usuário)</dt>
+      <dd>{{ u.email }}</dd>
+      <dt>Perfil</dt>
+      <dd>{{ roleLabel[u.role] }}</dd>
+    </dl>
+  </div>
+}
+
+<form class="card" [formGroup]="form" (ngSubmit)="salvar()">
+  <h3 class="section">Trocar senha</h3>
+
+  @if (erro(); as msg) {
+    <div class="alert error">{{ msg }}</div>
+  }
+  @if (sucesso()) {
+    <div class="alert success">Senha alterada com sucesso.</div>
+  }
+
+  <div class="form-grid">
+    <div class="field">
+      <label for="senhaAtual">Senha atual</label>
+      <input id="senhaAtual" type="password" formControlName="senhaAtual" autocomplete="current-password" />
+    </div>
+    <div class="field">
+      <label for="novaSenha">Nova senha (mín. 8 caracteres)</label>
+      <input id="novaSenha" type="password" formControlName="novaSenha" autocomplete="new-password" />
+    </div>
+    <div class="field">
+      <label for="confirmacao">Confirmar nova senha</label>
+      <input id="confirmacao" type="password" formControlName="confirmacao" autocomplete="new-password" />
+    </div>
+  </div>
+  <div class="actions">
+    <button type="submit" class="btn btn-primary">Salvar nova senha</button>
+  </div>
+</form>

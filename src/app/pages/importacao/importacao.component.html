@@ -1,0 +1,67 @@
+<h1 class="page-title">Importar planilha</h1>
+@if (eventos.atual(); as e) {
+  <p class="event-sub">Os participantes serão adicionados ao evento <strong>{{ e.nome }}</strong>.</p>
+}
+
+<div class="card">
+  <p class="help">
+    Envie um arquivo <strong>.xlsx</strong> ou <strong>.csv</strong> com uma linha por participante.
+    Baixe o modelo para ver as colunas esperadas. As colunas <strong>confirmado</strong> e <strong>viagem</strong>
+    aceitam "Sim" ou "Não".
+  </p>
+
+  <div class="upload-row">
+    <label class="upload">
+      <input type="file" accept=".xlsx,.xls,.csv" (change)="selecionarArquivo($event)" />
+      <span class="upload-icon">&#8679;</span>
+      <span>{{ arquivo() ?? 'Clique para selecionar a planilha' }}</span>
+    </label>
+    <button type="button" class="btn btn-secondary" (click)="baixarModelo()">Baixar modelo</button>
+  </div>
+
+  @if (erro(); as msg) {
+    <div class="alert error">{{ msg }}</div>
+  }
+
+  @if (previa().length) {
+    <div class="alert success">{{ previa().length }} participante(s) encontrado(s). Confira e clique em Importar.</div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Empresa</th>
+            <th>CRM</th>
+            <th>Telefone</th>
+            <th>Cidade/UF</th>
+            <th>Confirmado</th>
+            <th>Viagem</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of previa(); track $index) {
+            <tr>
+              <td>{{ p.nome }}</td>
+              <td>{{ p.empresa }}</td>
+              <td>{{ p.crm }}</td>
+              <td>{{ p.telefone }}</td>
+              <td>{{ p.cidade }}{{ p.uf ? ' / ' + p.uf : '' }}</td>
+              <td>
+                <span class="badge" [class.sim]="p.confirmado" [class.nao]="!p.confirmado">
+                  {{ p.confirmado ? 'Sim' : 'Não' }}
+                </span>
+              </td>
+              <td>{{ p.viagem ? (p.voo?.companhia || 'Sim') + ' ' + (p.voo?.numeroVoo || '') : 'Não' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-outline" (click)="cancelar()">Cancelar</button>
+      <button type="button" class="btn btn-primary" [disabled]="enviando()" (click)="importar()">Importar {{ previa().length }} participante(s)</button>
+    </div>
+  }
+</div>

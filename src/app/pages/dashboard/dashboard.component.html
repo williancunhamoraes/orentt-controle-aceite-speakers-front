@@ -1,0 +1,112 @@
+<div class="dashboard">
+  <section class="main">
+    <div class="title-row">
+      <div>
+        <h1 class="page-title">{{ evento()?.nome ?? 'Participantes do evento' }}</h1>
+        @if (evento(); as e) {
+          <p class="subtitle">
+            {{ data(e.dataInicio) }}{{ e.dataFim ? ' a ' + data(e.dataFim) : '' }}{{ e.local ? ' · ' + e.local : '' }}
+          </p>
+        }
+      </div>
+      @if (!auth.isAdmin()) {
+        <span class="readonly-tag">Somente visualização</span>
+      }
+    </div>
+
+    @if (erro(); as msg) {
+      <div class="alert error">{{ msg }}</div>
+    }
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num">{{ total() }}</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat confirmed">
+        <span class="stat-num">{{ confirmados() }}</span>
+        <span class="stat-label">Confirmados</span>
+      </div>
+      <div class="stat pending">
+        <span class="stat-num">{{ total() - confirmados() }}</span>
+        <span class="stat-label">Não confirmados</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <input
+          class="search"
+          type="text"
+          placeholder="Buscar por nome, empresa ou CRM..."
+          [ngModel]="busca()"
+          (ngModelChange)="busca.set($event)"
+        />
+        @if (auth.isAdmin()) {
+          <a class="btn btn-primary" [routerLink]="['/eventos', eventoId(), 'cadastro']">+ Novo participante</a>
+        }
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="sortable" (click)="ordenar('nome')">Nome <span class="sort">{{ icone('nome') }}</span></th>
+            <th class="sortable" (click)="ordenar('empresa')">Empresa <span class="sort">{{ icone('empresa') }}</span></th>
+            <th class="sortable" (click)="ordenar('crm')">CRM <span class="sort">{{ icone('crm') }}</span></th>
+            <th>Telefone</th>
+            <th class="sortable" (click)="ordenar('confirmado')">
+              Confirmou <span class="sort">{{ icone('confirmado') }}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (carregando()) {
+            <tr>
+              <td colspan="5" class="empty">Carregando participantes...</td>
+            </tr>
+          } @else {
+            @for (p of lista(); track p.id) {
+              <tr [class.selected]="p.id === selecionadoId()">
+                <td>
+                  <button type="button" class="name-link" (click)="selecionar(p)">{{ p.nome }}</button>
+                  @if (p.viagem) {
+                    <span class="travel" title="Possui viagem">&#9992;</span>
+                  }
+                </td>
+                <td>{{ p.empresa || '-' }}</td>
+                <td>{{ p.crm || '-' }}</td>
+                <td class="phone">
+                  <span>{{ p.telefone || '-' }}</span>
+                  @if (whatsapp(p.telefone); as url) {
+                    <a class="wpp" [href]="url" target="_blank" rel="noopener noreferrer" title="Chamar no WhatsApp Web">
+                      WhatsApp
+                    </a>
+                  }
+                </td>
+                <td>
+                  <span class="badge" [class.sim]="p.confirmado" [class.nao]="!p.confirmado">
+                    {{ p.confirmado ? 'Sim' : 'Não' }}
+                  </span>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="empty">Nenhum participante encontrado.</td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  @if (selecionado(); as p) {
+    <app-participante-detalhe
+      [participante]="p"
+      [somenteLeitura]="!auth.isAdmin()"
+      (fechar)="selecionadoId.set(null)"
+      (confirmar)="confirmar(p, $event)"
+      (remover)="remover(p)"
+    />
+  }
+</div>

@@ -1,0 +1,180 @@
+<h1 class="page-title">Liberação de acesso</h1>
+<p class="event-sub">
+  Viewers só visualizam os participantes dos eventos liberados para eles. Todo viewer precisa ter ao menos um evento.
+</p>
+
+@if (erro(); as msg) {
+  <div class="alert error">{{ msg }}</div>
+}
+@if (sucesso(); as msg) {
+  <div class="alert success">{{ msg }}</div>
+}
+
+<div class="layout" [class.with-panel]="editando()">
+  <div class="main">
+    <form class="card" [formGroup]="form" (ngSubmit)="criar()">
+      <h3 class="section">Novo viewer</h3>
+      <p class="help">
+        O e-mail é o usuário. O sistema gera a senha e envia por e-mail junto com os eventos liberados.
+        <strong>A data de expiração não pode ser alterada depois de salva.</strong>
+      </p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="nome">Nome *</label>
+          <input id="nome" formControlName="nome" />
+        </div>
+        <div class="field">
+          <label for="email">E-mail *</label>
+          <input id="email" type="email" formControlName="email" />
+        </div>
+        <div class="field">
+          <label for="expiraEm">Acesso válido até *</label>
+          <input id="expiraEm" type="date" formControlName="expiraEm" [min]="hoje" />
+        </div>
+      </div>
+
+      <div class="eventos-head">
+        <span class="label">Eventos liberados * <small>({{ selecionados().size }} selecionado(s))</small></span>
+        @if (eventos.lista().length > 1) {
+          <button type="button" class="link" (click)="selecionarTodos()">
+            {{ selecionados().size === eventos.lista().length ? 'Limpar seleção' : 'Selecionar todos' }}
+          </button>
+        }
+      </div>
+      <div class="eventos-grid">
+        @for (e of eventos.lista(); track e.id) {
+          <label class="evento-check" [class.checked]="selecionados().has(e.id)">
+            <input type="checkbox" [checked]="selecionados().has(e.id)" (change)="alternar(selecionados, e.id)" />
+            <span>
+              <strong>{{ e.nome }}</strong>
+              <small>{{ data(e.dataInicio) }}{{ e.local ? ' · ' + e.local : '' }}</small>
+            </span>
+          </label>
+        } @empty {
+          <span class="muted">Nenhum evento cadastrado. Crie um evento antes de liberar acessos.</span>
+        }
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" [disabled]="enviando()">
+          {{ enviando() ? 'Criando...' : 'Criar viewer e enviar senha' }}
+        </button>
+      </div>
+    </form>
+
+    <div class="card list">
+      <div class="list-head">
+        <h3 class="section">Viewers ({{ viewers().length }})</h3>
+        <input class="search" type="search" placeholder="Buscar por nome, e-mail ou evento"
+               [ngModel]="busca()" (ngModelChange)="busca.set($event)" />
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Eventos</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of filtrados(); track v.id) {
+            <tr [class.selected]="editandoId() === v.id">
+              <td><button type="button" class="link nome" (click)="abrirEdicao(v)">{{ v.nome }}</button></td>
+              <td>{{ v.email }}</td>
+              <td>
+                <div class="chips">
+                  @for (a of v.acessos; track a.id) {
+                    <span class="chip" [class.expirado]="!a.ativo" [title]="a.ativo ? 'Válido até ' + data(a.expiraEm) : 'Expirado em ' + data(a.expiraEm)">
+                      {{ a.eventoNome }} <small>{{ a.ativo ? 'até ' : 'expirou ' }}{{ data(a.expiraEm) }}</small>
+                    </span>
+                  }
+                </div>
+              </td>
+              <td class="right">
+                <button type="button" class="link" (click)="abrirEdicao(v)">Editar</button>
+                <button type="button" class="link" (click)="reenviarSenha(v)">Reenviar senha</button>
+                <button type="button" class="link danger" (click)="excluir(v)">Excluir</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty">Nenhum viewer encontrado.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  @if (editando(); as v) {
+    <aside class="panel card">
+      <div class="panel-head">
+        <div>
+          <h2>Editar viewer</h2>
+          <span class="muted">{{ v.email }}</span>
+        </div>
+        <button type="button" class="close" (click)="fecharEdicao()" title="Fechar">&times;</button>
+      </div>
+
+      @if (erroEdicao(); as msg) {
+        <div class="alert error">{{ msg }}</div>
+      }
+
+      <div class="block">
+        <label class="label" for="nomeEdicao">Nome</label>
+        <div class="inline">
+          <input id="nomeEdicao" [ngModel]="nomeEdicao()" (ngModelChange)="nomeEdicao.set($event)" />
+          <button type="button" class="btn btn-outline" [disabled]="!nomeEdicao().trim() || nomeEdicao().trim() === v.nome"
+                  (click)="salvarNome(v)">Salvar</button>
+        </div>
+      </div>
+
+      <div class="block">
+        <span class="label">Eventos liberados</span>
+        <ul class="acessos">
+          @for (a of v.acessos; track a.id) {
+            <li>
+              <div>
+                <strong>{{ a.eventoNome }}</strong>
+                <small>
+                  <span class="badge" [class.sim]="a.ativo" [class.nao]="!a.ativo">{{ a.ativo ? 'Ativo' : 'Expirado' }}</span>
+                  até {{ data(a.expiraEm) }}{{ a.criadoPor ? ' · por ' + a.criadoPor : '' }}
+                </small>
+              </div>
+              <button type="button" class="link danger" [disabled]="v.acessos.length === 1"
+                      [title]="v.acessos.length === 1 ? 'O viewer precisa ter ao menos um evento' : 'Revogar acesso'"
+                      (click)="revogar(v, a.id, a.eventoNome)">Revogar</button>
+            </li>
+          }
+        </ul>
+        <p class="hint">A expiração não pode ser alterada. Para mudar, libere outro evento ou revogue e libere de novo.</p>
+      </div>
+
+      <div class="block">
+        <span class="label">Adicionar eventos</span>
+        @if (eventosDisponiveis().length) {
+          <div class="eventos-grid single">
+            @for (e of eventosDisponiveis(); track e.id) {
+              <label class="evento-check" [class.checked]="novosEventos().has(e.id)">
+                <input type="checkbox" [checked]="novosEventos().has(e.id)" (change)="alternar(novosEventos, e.id)" />
+                <span>
+                  <strong>{{ e.nome }}</strong>
+                  <small>{{ data(e.dataInicio) }}</small>
+                </span>
+              </label>
+            }
+          </div>
+          <div class="inline">
+            <input type="date" [min]="hoje" [ngModel]="novaExpiracao()" (ngModelChange)="novaExpiracao.set($event)"
+                   aria-label="Válido até" />
+            <button type="button" class="btn btn-primary" (click)="adicionarEventos(v)">Liberar</button>
+          </div>
+        } @else {
+          <p class="muted">Este viewer já tem acesso a todos os eventos.</p>
+        }
+      </div>
+    </aside>
+  }
+</div>

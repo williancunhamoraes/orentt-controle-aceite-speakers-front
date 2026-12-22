@@ -1,0 +1,105 @@
+<h1 class="page-title">Cadastrar participante</h1>
+@if (eventos.atual(); as e) {
+  <p class="event-sub">Evento: <strong>{{ e.nome }}</strong></p>
+}
+
+@if (erro(); as msg) {
+  <div class="alert error">{{ msg }}</div>
+}
+
+<form class="card" [formGroup]="form" (ngSubmit)="salvar()">
+  <h3 class="section">Dados pessoais</h3>
+  <div class="form-grid">
+    <div class="field">
+      <label for="nome">Nome *</label>
+      <input id="nome" formControlName="nome" />
+    </div>
+    <div class="field">
+      <label for="crm">CRM *</label>
+      <input id="crm" formControlName="crm" placeholder="123456-SP" />
+    </div>
+    <div class="field">
+      <label for="empresa">Empresa / Origem *</label>
+      <input id="empresa" formControlName="empresa" placeholder="Ex.: Hospital Albert Einstein" />
+    </div>
+    <div class="field">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" formControlName="email" />
+    </div>
+    <div class="field">
+      <label for="telefone">Telefone</label>
+      <input id="telefone" formControlName="telefone" placeholder="(11) 99999-9999" />
+    </div>
+    <div class="field">
+      <label for="cpf">CPF</label>
+      <input id="cpf" formControlName="cpf" placeholder="000.000.000-00" />
+    </div>
+    <div class="field">
+      <label for="dataNascimento">Data de nascimento</label>
+      <input id="dataNascimento" type="date" formControlName="dataNascimento" />
+    </div>
+    <div class="field">
+      <label for="especialidade">Especialidade</label>
+      <input id="especialidade" formControlName="especialidade" />
+    </div>
+    <div class="field">
+      <label for="cidade">Cidade</label>
+      <input id="cidade" formControlName="cidade" />
+    </div>
+    <div class="field">
+      <label for="uf">UF</label>
+      <select id="uf" formControlName="uf">
+        <option value="">Selecione</option>
+        @for (uf of ufs; track uf) {
+          <option [value]="uf">{{ uf }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="checks">
+    <label class="check">
+      <input type="checkbox" formControlName="confirmado" /> Já confirmou presença
+    </label>
+    <label class="check">
+      <input type="checkbox" formControlName="viagem" /> Possui viagem
+    </label>
+  </div>
+
+  @if (form.controls.viagem.value) {
+    <div class="travel" formGroupName="voo">
+      <h3 class="section">&#9992; Dados do voo</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="companhia">Companhia</label>
+          <input id="companhia" formControlName="companhia" placeholder="LATAM, GOL, Azul..." />
+        </div>
+        <div class="field">
+          <label for="numeroVoo">Número do voo</label>
+          <input id="numeroVoo" formControlName="numeroVoo" />
+        </div>
+        <div class="field">
+          <label for="origem">Origem</label>
+          <input id="origem" formControlName="origem" />
+        </div>
+        <div class="field">
+          <label for="destino">Destino</label>
+          <input id="destino" formControlName="destino" />
+        </div>
+        <div class="field">
+          <label for="ida">Ida (data e hora)</label>
+          <input id="ida" type="datetime-local" formControlName="idaDataHora" />
+        </div>
+        <div class="field">
+          <label for="volta">Volta (data e hora)</label>
+          <input id="volta" type="datetime-local" formControlName="voltaDataHora" />
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="actions">
+    <button type="button" class="btn btn-outline" (click)="limpar()">Limpar</button>
+    <button type="submit" class="btn btn-primary" [disabled]="salvando()">Salvar participante</button>
+  </div>
+</form>

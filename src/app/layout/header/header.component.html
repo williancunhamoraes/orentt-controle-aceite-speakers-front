@@ -1,0 +1,49 @@
+<header class="header">
+  <a class="logo" routerLink="/" aria-label="Orentt - Medical Excellence Exchange">
+    <span class="logo-name">
+      <span class="logo-o">
+        <span class="dot d1"></span>
+        <span class="dot d2"></span>
+        <span class="dot d3"></span>
+      </span>rentt
+    </span>
+    <span class="logo-tagline">Medical Excellence Exchange</span>
+  </a>
+
+  <h1 class="app-title">Controle de Aceite Speakers</h1>
+
+  @if (auth.usuario(); as usuario) {
+    <div class="right">
+      @if (eventos.lista().length) {
+        <label class="event-select">
+          <span>Evento</span>
+          <select [value]="eventos.atualId() ?? ''" (change)="trocarEvento($any($event.target).value)">
+            <option value="" disabled>Selecione um evento</option>
+            @for (e of eventos.lista(); track e.id) {
+              <option [value]="e.id" [selected]="e.id === eventos.atualId()">{{ e.nome }}</option>
+            }
+          </select>
+        </label>
+      }
+
+      <div class="user-menu">
+        <button type="button" class="user" (click)="menuAberto.set(!menuAberto())" [attr.aria-expanded]="menuAberto()">
+          <span class="avatar">{{ iniciais(usuario.nome) }}</span>
+          <span class="user-info">
+            <span class="user-name">{{ usuario.nome }}</span>
+            <span class="user-role">{{ roleLabel[usuario.role] }}</span>
+          </span>
+          <span class="caret" [class.open]="menuAberto()">&#9662;</span>
+        </button>
+
+        @if (menuAberto()) {
+          <div class="dropdown" role="menu">
+            <span class="dropdown-email">{{ usuario.email }}</span>
+            <a routerLink="/minha-conta" role="menuitem" (click)="menuAberto.set(false)">Minha conta</a>
+            <button type="button" role="menuitem" class="sair" (click)="sair()">Sair</button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</header>

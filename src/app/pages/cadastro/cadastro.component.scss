@@ -1,0 +1,46 @@
+.card {
+  max-width: 960px;
+}
+
+.section {
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--orentt-primary);
+}
+
+.checks {
+  display: flex;
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--orentt-primary);
+  }
+}
+
+.travel {
+  margin-bottom: 24px;
+  padding: 20px;
+  border-radius: var(--orentt-radius);
+  background: var(--orentt-blue-light);
+
+  .section {
+    color: var(--orentt-blue);
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}

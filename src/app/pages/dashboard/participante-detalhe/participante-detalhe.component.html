@@ -1,0 +1,80 @@
+<aside class="panel">
+  <div class="panel-header">
+    <div>
+      <span class="label">Participante</span>
+      <h2>{{ participante.nome }}</h2>
+      <span class="crm">CRM {{ participante.crm || '-' }}</span>
+    </div>
+    <button type="button" class="close" (click)="fechar.emit()" title="Fechar">&times;</button>
+  </div>
+
+  <div class="block admin">
+    <h3>Confirmou presença?</h3>
+    @if (somenteLeitura) {
+      <span class="badge" [class.sim]="participante.confirmado" [class.nao]="!participante.confirmado">
+        {{ participante.confirmado ? 'Sim' : 'Não' }}
+      </span>
+    } @else {
+      <div class="toggle">
+        <button type="button" [class.on-sim]="participante.confirmado" (click)="confirmar.emit(true)">Sim</button>
+        <button type="button" [class.on-nao]="!participante.confirmado" (click)="confirmar.emit(false)">Não</button>
+      </div>
+    }
+  </div>
+
+  <div class="block">
+    <h3>Dados pessoais</h3>
+    <dl>
+      <dt>Empresa</dt>
+      <dd>{{ participante.empresa || '-' }}</dd>
+      <dt>E-mail</dt>
+      <dd>{{ participante.email || '-' }}</dd>
+      <dt>Telefone</dt>
+      <dd>
+        {{ participante.telefone || '-' }}
+        @if (whatsapp(participante.telefone); as url) {
+          <a class="wpp" [href]="url" target="_blank" rel="noopener noreferrer" title="Chamar no WhatsApp Web">
+            WhatsApp
+          </a>
+        }
+      </dd>
+      <dt>CPF</dt>
+      <dd>{{ participante.cpf || '-' }}</dd>
+      <dt>Nascimento</dt>
+      <dd>{{ data(participante.dataNascimento) }}</dd>
+      <dt>Especialidade</dt>
+      <dd>{{ participante.especialidade || '-' }}</dd>
+      <dt>Cidade / UF</dt>
+      <dd>{{ participante.cidade || '-' }}{{ participante.uf ? ' / ' + participante.uf : '' }}</dd>
+    </dl>
+  </div>
+
+  @if (participante.viagem && participante.voo; as voo) {
+    <div class="block travel">
+      <h3>&#9992; Viagem</h3>
+      <dl>
+        <dt>Companhia</dt>
+        <dd>{{ voo.companhia || '-' }}</dd>
+        <dt>Voo</dt>
+        <dd>{{ voo.numeroVoo || '-' }}</dd>
+        <dt>Origem</dt>
+        <dd>{{ voo.origem || '-' }}</dd>
+        <dt>Destino</dt>
+        <dd>{{ voo.destino || '-' }}</dd>
+        <dt>Ida</dt>
+        <dd>{{ dataHora(voo.idaDataHora) }}</dd>
+        <dt>Volta</dt>
+        <dd>{{ dataHora(voo.voltaDataHora) }}</dd>
+      </dl>
+    </div>
+  } @else {
+    <div class="block">
+      <h3>Viagem</h3>
+      <p class="muted">Sem viagem cadastrada.</p>
+    </div>
+  }
+
+  @if (!somenteLeitura) {
+    <button type="button" class="btn btn-outline remove" (click)="remover.emit()">Remover participante</button>
+  }
+</aside>

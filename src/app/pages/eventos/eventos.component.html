@@ -1,0 +1,78 @@
+<div class="title-row">
+  <h1 class="page-title">Eventos</h1>
+  @if (auth.isAdmin() && !formAberto()) {
+    <button type="button" class="btn btn-primary" (click)="novo()">+ Novo evento</button>
+  }
+</div>
+
+@if (erro(); as msg) {
+  <div class="alert error">{{ msg }}</div>
+}
+
+@if (formAberto()) {
+  <form class="card form-card" [formGroup]="form" (ngSubmit)="salvar()">
+    <h3 class="section">{{ editandoId() ? 'Editar evento' : 'Novo evento' }}</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label for="nome">Nome *</label>
+        <input id="nome" formControlName="nome" />
+      </div>
+      <div class="field">
+        <label for="local">Local</label>
+        <input id="local" formControlName="local" placeholder="Cidade - UF" />
+      </div>
+      <div class="field">
+        <label for="dataInicio">Data de início *</label>
+        <input id="dataInicio" type="date" formControlName="dataInicio" />
+      </div>
+      <div class="field">
+        <label for="dataFim">Data de término</label>
+        <input id="dataFim" type="date" formControlName="dataFim" />
+      </div>
+    </div>
+    <div class="field full">
+      <label for="descricao">Descrição</label>
+      <input id="descricao" formControlName="descricao" />
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-outline" (click)="formAberto.set(false)">Cancelar</button>
+      <button type="submit" class="btn btn-primary">Salvar evento</button>
+    </div>
+  </form>
+}
+
+@if (carregando()) {
+  <p class="muted">Carregando eventos...</p>
+} @else {
+  <div class="grid">
+    @for (e of eventos.lista(); track e.id) {
+      <div class="card evento">
+        <a class="evento-link" [routerLink]="['/eventos', e.id]">
+          <span class="evento-data">{{ data(e.dataInicio) }}{{ e.dataFim ? ' a ' + data(e.dataFim) : '' }}</span>
+          <h3>{{ e.nome }}</h3>
+          @if (e.local) {
+            <span class="evento-local">{{ e.local }}</span>
+          }
+          <div class="evento-stats">
+            <span><strong>{{ e.totalParticipantes }}</strong> participantes</span>
+            <span><strong>{{ e.confirmados }}</strong> confirmados</span>
+          </div>
+        </a>
+        @if (auth.isAdmin()) {
+          <div class="evento-acoes">
+            <button type="button" class="link" (click)="editar(e)">Editar</button>
+            <button type="button" class="link danger" (click)="excluir(e)">Excluir</button>
+          </div>
+        }
+      </div>
+    } @empty {
+      <div class="card empty">
+        @if (auth.isAdmin()) {
+          Nenhum evento cadastrado. Clique em "+ Novo evento" para começar.
+        } @else {
+          Você ainda não tem acesso a nenhum evento (ou seus acessos expiraram). Fale com o administrador.
+        }
+      </div>
+    }
+  </div>
+}
