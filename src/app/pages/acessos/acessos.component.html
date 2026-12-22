@@ -15,7 +15,7 @@
     <form class="card" [formGroup]="form" (ngSubmit)="criar()">
       <h3 class="section">Novo viewer</h3>
       <p class="help">
-        O e-mail é o usuário. O sistema gera a senha e envia por e-mail junto com os eventos liberados.
+        O e-mail é o usuário e a senha inicial é <strong>{{ senhaPadrao }}</strong> (o viewer pode trocá-la em "Minha conta").
         <strong>A data de expiração não pode ser alterada depois de salva.</strong>
       </p>
 
@@ -58,7 +58,7 @@
 
       <div class="actions">
         <button type="submit" class="btn btn-primary" [disabled]="enviando()">
-          {{ enviando() ? 'Criando...' : 'Criar viewer e enviar senha' }}
+          {{ enviando() ? 'Criando...' : 'Criar viewer' }}
         </button>
       </div>
     </form>
@@ -94,7 +94,7 @@
               </td>
               <td class="right">
                 <button type="button" class="link" (click)="abrirEdicao(v)">Editar</button>
-                <button type="button" class="link" (click)="reenviarSenha(v)">Reenviar senha</button>
+                <button type="button" class="link" (click)="reenviarSenha(v)">Redefinir senha</button>
                 <button type="button" class="link danger" (click)="excluir(v)">Excluir</button>
               </td>
             </tr>
