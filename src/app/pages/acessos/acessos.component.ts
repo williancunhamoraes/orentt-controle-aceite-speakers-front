@@ -7,6 +7,7 @@ import { EventosService } from '../../services/eventos.service';
 import { ViewersService } from '../../services/viewers.service';
 import { ConfirmService } from '../../shared/confirm/confirm.service';
 import { formatarData, hojeIso } from '../../utils/datas';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-acessos',
@@ -27,6 +28,7 @@ export class AcessosComponent {
   readonly busca = signal('');
   readonly hoje = hojeIso();
   readonly data = formatarData;
+  readonly senhaPadrao = environment.senhaPadrao;
 
   // Cadastro
   readonly selecionados = signal<Set<number>>(new Set());
@@ -92,7 +94,7 @@ export class AcessosComponent {
       mensagem: `Criar o viewer ${v.email} com acesso, até ${formatarData(v.expiraEm)}, a:`,
       itens: this.nomesEventos(this.selecionados()),
       aviso: 'A data de expiração não poderá ser alterada depois de salva.',
-      confirmarTexto: 'Criar e enviar senha',
+      confirmarTexto: 'Criar viewer',
     });
     if (!ok) return;
 
@@ -100,7 +102,7 @@ export class AcessosComponent {
     this.limparMensagens();
     this.service.criar({ ...v, eventoIds: [...this.selecionados()] }).subscribe({
       next: criado => {
-        this.sucesso.set(`Viewer criado. O login e a senha foram enviados para ${criado.email}.`);
+        this.sucesso.set(`Viewer criado. Login: ${criado.email} | senha inicial: ${environment.senhaPadrao}`);
         this.form.reset();
         this.selecionados.set(new Set());
         this.enviando.set(false);
@@ -153,7 +155,7 @@ export class AcessosComponent {
         this.substituir(atualizado);
         this.novosEventos.set(new Set());
         this.novaExpiracao.set('');
-        this.sucesso.set(`Eventos liberados para ${v.email}. Um aviso foi enviado por e-mail.`);
+        this.sucesso.set(`Eventos liberados para ${v.email}.`);
       },
       error: err => this.erroEdicao.set(mensagemErro(err)),
     });
@@ -180,14 +182,14 @@ export class AcessosComponent {
 
   async reenviarSenha(v: Viewer): Promise<void> {
     const ok = await this.confirmacao.perguntar({
-      titulo: 'Reenviar senha',
-      mensagem: `Gerar uma nova senha para ${v.email} e enviar por e-mail? A senha atual deixará de funcionar.`,
-      confirmarTexto: 'Gerar e enviar',
+      titulo: 'Redefinir senha',
+      mensagem: `Redefinir a senha de ${v.email} para a senha padrão? A senha atual deixará de funcionar.`,
+      confirmarTexto: 'Redefinir',
     });
     if (!ok) return;
     this.limparMensagens();
     this.service.reenviarSenha(v.id).subscribe({
-      next: () => this.sucesso.set(`Nova senha enviada para ${v.email}.`),
+      next: () => this.sucesso.set(`Senha de ${v.email} redefinida para: ${environment.senhaPadrao}`),
       error: err => this.erro.set(mensagemErro(err)),
     });
   }

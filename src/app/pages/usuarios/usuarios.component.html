@@ -12,6 +12,7 @@
 
 <form class="card" [formGroup]="form" (ngSubmit)="criar()">
   <h3 class="section">Novo administrador</h3>
+  <p class="event-sub">O e-mail é o usuário e a senha inicial é <strong>{{ senhaPadrao }}</strong>.</p>
   <div class="form-grid">
     <div class="field">
       <label for="nome">Nome *</label>
@@ -23,7 +24,7 @@
     </div>
   </div>
   <div class="actions">
-    <button type="submit" class="btn btn-primary" [disabled]="enviando()">Criar admin e enviar senha</button>
+    <button type="submit" class="btn btn-primary" [disabled]="enviando()">Criar admin</button>
   </div>
 </form>
 
@@ -47,7 +48,7 @@
           <td>{{ data(u.criadoEm) }}</td>
           <td class="right">
             @if (u.role === 'ADMIN') {
-              <button type="button" class="link" (click)="reenviarSenha(u)">Reenviar senha</button>
+              <button type="button" class="link" (click)="reenviarSenha(u)">Redefinir senha</button>
               <button type="button" class="link danger" (click)="excluir(u)">Excluir</button>
             } @else {
               <span class="muted">Protegido</span>

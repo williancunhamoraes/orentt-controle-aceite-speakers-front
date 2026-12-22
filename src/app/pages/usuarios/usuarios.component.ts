@@ -6,6 +6,7 @@ import { ROLE_LABEL, Usuario } from '../../models/usuario.model';
 import { UsuariosService } from '../../services/usuarios.service';
 import { ConfirmService } from '../../shared/confirm/confirm.service';
 import { formatarData } from '../../utils/datas';
+import { environment } from '../../../environments/environment';
 
 /** Administradores (só o super admin acessa). Viewers ficam em "Liberação de acesso". */
 @Component({
@@ -26,6 +27,7 @@ export class UsuariosComponent {
   readonly enviando = signal(false);
   readonly roleLabel = ROLE_LABEL;
   readonly data = formatarData;
+  readonly senhaPadrao = environment.senhaPadrao;
 
   readonly form = inject(FormBuilder).nonNullable.group({
     nome: ['', Validators.required],
@@ -45,7 +47,7 @@ export class UsuariosComponent {
     this.limparMensagens();
     this.service.criar(this.form.getRawValue()).subscribe({
       next: u => {
-        this.sucesso.set(`Administrador criado. A senha foi enviada para ${u.email}.`);
+        this.sucesso.set(`Administrador criado. Login: ${u.email} | senha inicial: ${environment.senhaPadrao}`);
         this.form.reset();
         this.enviando.set(false);
         this.carregar();
@@ -59,14 +61,14 @@ export class UsuariosComponent {
 
   async reenviarSenha(u: Usuario): Promise<void> {
     const ok = await this.confirmacao.perguntar({
-      titulo: 'Reenviar senha',
-      mensagem: `Gerar uma nova senha para ${u.email} e enviar por e-mail? A senha atual deixará de funcionar.`,
-      confirmarTexto: 'Gerar e enviar',
+      titulo: 'Redefinir senha',
+      mensagem: `Redefinir a senha de ${u.email} para a senha padrão? A senha atual deixará de funcionar.`,
+      confirmarTexto: 'Redefinir',
     });
     if (!ok) return;
     this.limparMensagens();
     this.service.reenviarSenha(u.id).subscribe({
-      next: () => this.sucesso.set(`Nova senha enviada para ${u.email}.`),
+      next: () => this.sucesso.set(`Senha de ${u.email} redefinida para: ${environment.senhaPadrao}`),
       error: err => this.erro.set(mensagemErro(err)),
     });
   }
